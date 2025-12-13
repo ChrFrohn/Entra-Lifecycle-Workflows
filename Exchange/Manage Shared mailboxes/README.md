@@ -1,0 +1,1 @@
+Please note that the script in this folder requires Azure DevOps REST API access to read .JSON files from an Azure DevOps repository. Ensure that the Azure Automation managed identity has Reader access to the repository where the .JSON files are stored.

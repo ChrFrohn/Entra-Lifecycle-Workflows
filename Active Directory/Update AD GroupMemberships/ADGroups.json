@@ -1,0 +1,84 @@
+{
+  "AccessPackages": [
+    {
+      "AccessPackageID": "12345678-1234-1234-1234-123456789012",
+      "ADGroups": [
+        "Department_Finance_Users",
+        "Application_ERP_Users",
+        "Security_AllEmployees"
+      ]
+    },
+    {
+      "AccessPackageID": "87654321-4321-4321-4321-210987654321",
+      "ADGroups": [
+        "Department_HR_Users",
+        "Application_HRIS_Users",
+        "Security_AllEmployees"
+      ]
+    },
+    {
+      "AccessPackageID": "11111111-2222-3333-4444-555555555555",
+      "ADGroups": [
+        "Department_IT_Users",
+        "Security_ITAdmins",
+        "Application_ServiceDesk_Users"
+      ]
+    },
+    {
+      "AccessPackageID": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "ADGroups": [
+        "Department_Legal_Users",
+        "Application_DMS_Users",
+        "Security_AllEmployees"
+      ]
+    },
+    {
+      "AccessPackageID": "99999999-8888-7777-6666-555555555555",
+      "ADGroups": [
+        "Role_Manager_Users",
+        "Security_ManagerAccess",
+        "Application_BI_Users"
+      ]
+    },
+    {
+      "AccessPackageID": "fedcba98-7654-3210-fedc-ba9876543210",
+      "ADGroups": [
+        "Role_Executive_Users",
+        "Security_ExecutiveAccess",
+        "Application_BI_Users",
+        "Application_Finance_FullAccess"
+      ]
+    },
+    {
+      "AccessPackageID": "00000000-1111-2222-3333-444444444444",
+      "ADGroups": [
+        "Contractor_Limited_Access",
+        "Security_ExternalUsers"
+      ]
+    },
+    {
+      "AccessPackageID": "abcdef12-3456-7890-abcd-ef1234567890",
+      "ADGroups": [
+        "Department_Sales_Users",
+        "Application_CRM_Users",
+        "Security_AllEmployees"
+      ]
+    },
+    {
+      "AccessPackageID": "ffffffff-eeee-dddd-cccc-bbbbbbbbbbbb",
+      "ADGroups": [
+        "Department_Marketing_Users",
+        "Application_MarketingTools_Users",
+        "Security_AllEmployees"
+      ]
+    },
+    {
+      "AccessPackageID": "12121212-3434-5656-7878-909090909090",
+      "ADGroups": [
+        "Role_Intern_Users",
+        "Security_LimitedAccess",
+        "Application_BasicTools_Users"
+      ]
+    }
+  ]
+}

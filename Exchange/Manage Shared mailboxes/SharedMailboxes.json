@@ -1,0 +1,47 @@
+{
+  "AccessPackages": [
+    {
+      "AccessPackageID": "00000000-0000-0000-0000-000000000001",
+      "SharedMailboxes": [
+        {
+          "Identity": "legal-team@christianfrohn.dk",
+          "AccessRights": ["FullAccess"]
+        },
+        {
+          "Identity": "legal-support@christianfrohn.dk",
+          "AccessRights": ["FullAccess"]
+        }
+      ]
+    },
+    {
+      "AccessPackageID": "00000000-0000-0000-0000-000000000002",
+      "SharedMailboxes": [
+        {
+          "Identity": "finance-team@christianfrohn.dk",
+          "AccessRights": ["FullAccess"]
+        },
+        {
+          "Identity": "invoices@christianfrohn.dk",
+          "AccessRights": ["FullAccess", "SendAs"]
+        }
+      ]
+    },
+    {
+      "AccessPackageID": "00000000-0000-0000-0000-000000000003",
+      "SharedMailboxes": [
+        {
+          "Identity": "it-helpdesk@christianfrohn.dk",
+          "AccessRights": ["FullAccess", "SendAs"]
+        },
+        {
+          "Identity": "it-requests@christianfrohn.dk",
+          "AccessRights": ["SendAs"]
+        },
+        {
+          "Identity": "system-alerts@christianfrohn.dk",
+          "AccessRights": ["FullAccess"]
+        }
+      ]
+    }
+  ]
+}
