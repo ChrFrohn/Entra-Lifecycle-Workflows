@@ -49,13 +49,13 @@ param (
 )
 
 # Exchange Online configuration
-$ExchangeOrganization = "christianfrohn.onmicrosoft.com" # Sample: "christianfrohn.onmicrosoft.com"
+$ExchangeOrganization = "" # Sample: "christianfrohn.onmicrosoft.com"
 
 # Alias domains to add as secondary smtp aliases
 $AdditionalAliasDomains = @(
-	"howtogettherefromhere.com",
-	"howtogettherefromhere.dk"
-) # Sample: "brandA.dk", "brandB.dk"
+	"",
+	""
+) # Sample: "howtogettherefromhere.dk", "howtogettherefromhere.com"
 
 # Get access token for Microsoft Graph using managed identity
 try
