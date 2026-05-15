@@ -49,12 +49,12 @@ param (
 )
 
 # Exchange Online configuration
-$ExchangeOrganization = "" # Sample: "christianfrohn.onmicrosoft.com"
+$ExchangeOrganization = "christianfrohn.onmicrosoft.com" # Sample: "christianfrohn.onmicrosoft.com"
 
 # Alias domains to add as secondary smtp aliases
 $AdditionalAliasDomains = @(
-	"",
-	""
+	"howtogettherefromhere.com",
+	"howtogettherefromhere.dk"
 ) # Sample: "brandA.dk", "brandB.dk"
 
 # Get access token for Microsoft Graph using managed identity
@@ -175,7 +175,7 @@ do
 			$NormalizedPrimary = ("smtp:{0}" -f $Alias).ToLower()
 			if ($CurrentAddresses -contains $NormalizedPrimary)
 			{
-				Write-Output "INFO: Alias already exists for $UserPrincipalName: $Alias"
+				Write-Output "INFO: Alias already exists for $UserPrincipalName $Alias"
 			}
 			else
 			{
@@ -193,8 +193,25 @@ do
 
 		if ($AliasesToAdd.Count -gt 0)
 		{
-			Set-Mailbox -Identity $UserPrincipalName -EmailAddresses @{ add = $AliasesToAdd } -ErrorAction Stop
-			Write-Output ("SUCCESS: Added {0} alias(es) for {1}: {2}" -f $AliasesToAdd.Count, $UserPrincipalName, ($AliasesToAdd -join ', '))
+			$AddedAliases = @()
+			Foreach ($Alias in $AliasesToAdd)
+			{
+				try
+				{
+					Set-Mailbox -Identity $UserPrincipalName -EmailAddresses @{ add = $Alias } -ErrorAction Stop
+					$AddedAliases += $Alias
+					Write-Output "SUCCESS: Added alias $Alias for $UserPrincipalName"
+				}
+				catch
+				{
+					Write-Output "WARNING: Skipped alias $Alias - $($_.Exception.Message)"
+				}
+			}
+
+			if ($AddedAliases.Count -gt 0)
+			{
+				Write-Output ("SUCCESS: Added {0} alias(es) for {1}: {2}" -f $AddedAliases.Count, $UserPrincipalName, ($AddedAliases -join ', '))
+			}
 		}
 		else
 		{
