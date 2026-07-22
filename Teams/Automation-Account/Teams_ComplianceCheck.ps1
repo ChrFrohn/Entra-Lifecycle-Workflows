@@ -3,14 +3,15 @@
     Performs Teams compliance checks and remediation for user phone number configuration.
 
 .DESCRIPTION
-    This script validates and corrects Microsoft Teams phone number compliance issues for users. It:
+    This script validates and corrects Microsoft Teams phone number compliance issues for users.
+    The script:
     - Checks if user has a phone number configured in Teams
     - Retrieves phone numbers from Microsoft Graph if missing in Teams
     - Validates EnterpriseVoiceEnabled setting and corrects if needed
     - Synchronizes phone numbers between Teams, Microsoft Graph, and Active Directory via SCIM API
     - Provides detailed compliance reporting and automatic remediation
     
-    Designed for Azure Automation accounts using managed identity authentication for compliance monitoring workflows.
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the user to perform compliance checks on.

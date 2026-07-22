@@ -3,9 +3,13 @@
     Removes all mailbox permissions for a specified user in Exchange Online.
 
 .DESCRIPTION
-    This script removes all types of permissions (FullAccess, SendAs, and SendOnBehalf) 
-    for a specified user from all Shared mailboxes mailboxes in Exchange Online.
-    Designed for Azure Automation accounts using managed identity for user offboarding.
+    This script removes all types of permissions (FullAccess, SendAs, and SendOnBehalf) for a
+    specified user from all shared mailboxes in Exchange Online. Used during user offboarding.
+    The script:
+    - Retrieves the current user information from Entra ID
+    - Removes FullAccess, SendAs, and SendOnBehalf permissions from all shared mailboxes
+    
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the user whose permissions 

@@ -4,9 +4,13 @@
 
 .DESCRIPTION
     This script removes a specified user from all Active Directory groups except the "Domain Users" group.
-    It's designed for Azure Automation accounts using managed identity for Key Vault access and stored
-    credentials for on-premises AD operations. Typically used during off-boarding processes to ensure 
-    users lose all group-based access while maintaining basic domain membership.
+    Typically used during off-boarding processes to ensure users lose all group-based access while
+    maintaining basic domain membership.
+    The script:
+    - Retrieves the current user information from Entra ID
+    - Removes the user from all AD groups except "Domain Users"
+    
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the user to remove from AD groups.

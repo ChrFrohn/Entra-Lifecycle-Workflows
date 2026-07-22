@@ -3,10 +3,14 @@
     Manages shared mailbox permissions based on Entra ID Access Package assignments.
 
 .DESCRIPTION
-    This script automatically adds/removes users to/from shared mailbox permissions based on their 
-    current Access Package assignments in Entra ID Governance. Shared mailboxes are mapped 
-    to Access Packages via a JSON file stored in an Azure DevOps repository.
-    Designed for Azure Automation accounts using managed identity.
+    This script automatically manages shared mailbox permissions based on a user's current
+    Access Package assignments in Entra ID Governance.
+    The script:
+    - Retrieves the current user information and Access Package assignments from Entra ID
+    - Maps Access Packages to shared mailboxes via a JSON file stored in an Azure DevOps repository
+    - Adds/removes the user's permissions on the appropriate shared mailboxes in Exchange Online
+    
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the user.

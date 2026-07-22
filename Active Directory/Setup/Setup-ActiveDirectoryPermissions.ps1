@@ -1,12 +1,15 @@
 <#
 .SYNOPSIS
-    Sets up Azure Automation Account managed identity with Microsoft Graph API permissions for Active Directory operations.
+    Sets up a managed identity with Microsoft Graph API permissions for Active Directory operations.
 
 .DESCRIPTION
     This setup script configures the Microsoft Graph API permissions needed for your Azure Automation Account
     to work with the Active Directory automation scripts in this repository. Since the AD scripts need to look up
     users in Entra ID before performing on-premises operations, this script grants User.Read.All (for user lookups)
     and EntitlementManagement.Read.All (for access package assignments).
+    
+    The Active Directory scripts run on an Azure Automation Account with a Hybrid Worker only, but this script
+    can configure any managed identity if needed. The Exchange Hybrid scripts use the same permissions.
     
     Run this once to set up permissions before using any of the Active Directory automation scripts.
     
@@ -15,7 +18,7 @@
     Example: "MyAutomationAccount"
 
 .EXAMPLE
-    .\Setup-ActiveDirectoryPermissionsForAzureAutomationAccount.ps1 -ManagedIdentityName "MyAutomationAccount"
+    .\Setup-ActiveDirectoryPermissions.ps1 -ManagedIdentityName "MyAutomationAccount"
     Sets up Microsoft Graph permissions for Active Directory integration
 
 .NOTES

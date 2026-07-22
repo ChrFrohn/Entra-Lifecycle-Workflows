@@ -3,10 +3,13 @@
     Clears organizational information from Active Directory users.
 
 .DESCRIPTION
-    This script clears organizational information including Manager, Department, and City (l attribute)
-    from a specified user in Active Directory. Typically used during off-boarding processes.
-    Designed for Azure Automation accounts using managed identity for Key Vault access 
-    and stored credentials for on-premises AD operations.
+    This script clears organizational information from a specified user in on-premises Active Directory.
+    Typically used during off-boarding processes.
+    The script:
+    - Retrieves the current user information from Entra ID
+    - Clears the Manager, Department, and City (l) attributes on the AD user object
+    
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the user to clear organizational information from.

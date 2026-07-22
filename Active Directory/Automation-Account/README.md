@@ -1,22 +1,6 @@
 # 🗂️ Active Directory Lifecycle Scripts
 
-PowerShell scripts for automating Active Directory tasks in Entra ID Governance lifecycle workflows. All scripts use Azure Automation managed identity for authentication and a Hybrid Worker to connect to on-premises AD.
-
-## 🚀 Setup
-Run `Setup-ActiveDirectoryPermissionsForAzureAutomationAccount.ps1` to configure your Azure Automation managed identity with required permissions.
-
-## 📜 Scripts
-
-### 👋 Onboarding
-
-
-### 🔄 Daily Operations
-- **Update AD GroupMemberships/Update-ADGroupMemberships.ps1** - Manage AD group memberships
-
-### 👋 Offboarding
-- **Clear-ADUserextensionAttributes.ps1** - Clear user extension attributes in AD
-- **Clear-ADUserOrgInfo.ps1** - Clear organizational information in AD
-- **Remove-ADGroupMemberships.ps1** - Remove from all AD groups (Excluding "Domain Users")
+PowerShell scripts for automating Active Directory tasks in Entra ID Governance lifecycle workflows. All code uses Azure Automation managed identity for authentication and a Hybrid Worker to connect to on-premises AD.
 
 ## ✅ Requirements
 - ActiveDirectory PowerShell module (installed on Hybrid Worker)
@@ -27,3 +11,19 @@ Run `Setup-ActiveDirectoryPermissionsForAzureAutomationAccount.ps1` to configure
 - Microsoft Graph API permissions:
   - User.Read.All (Application)
   - EntitlementManagement.Read.All (Application)
+
+## 🚀 Setup
+Run `Setup-ActiveDirectoryPermissions.ps1` to configure your Azure Automation managed identity with required permissions.
+
+## 📜 Scripts
+
+### 👋 Onboarding
+
+
+### 🔄 Daily Operations
+- **Update AD GroupMemberships/AD_Update-ADGroupMemberships.ps1** - Manage AD group memberships
+
+### 👋 Offboarding
+- **AD_Clear-ADUserextensionAttribute.ps1** - Clear user extension attributes in AD
+- **AD_Clear-ADUserOrgInfo.ps1** - Clear organizational information in AD
+- **AD_Remove-ADGroupMemberships.ps1** - Remove from all AD groups (Excluding "Domain Users")

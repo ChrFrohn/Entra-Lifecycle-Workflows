@@ -4,10 +4,13 @@
 
 .DESCRIPTION
     This script creates an Exchange Online mailbox for a specified user by enabling the remote mailbox
-    in the on-premises Exchange environment. The script uses Exchange Hybrid PowerShell management
-    and Microsoft Graph API with managed identity authentication.
-    Designed for Azure Automation accounts with hybrid Exchange environments to provision cloud mailboxes
-    while maintaining on-premises directory synchronization.
+    in the on-premises Exchange environment, provisioning cloud mailboxes while maintaining
+    on-premises directory synchronization.
+    The script:
+    - Retrieves the current user information from Entra ID
+    - Enables the remote mailbox for the user via on-premises Exchange Hybrid PowerShell management
+    
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the user to create the mailbox for.

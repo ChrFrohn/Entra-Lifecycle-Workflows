@@ -3,10 +3,14 @@
     Removes all inbox rules for a specified user mailbox in Exchange Online.
 
 .DESCRIPTION
-    This script removes all inbox rules from a specified user mailbox in Exchange Online. 
-    This is commonly used during user offboarding to clean up any personal email rules 
-    that might interfere with mail forwarding or other administrative processes. 
-    Designed for Azure Automation accounts using managed identity.
+    This script removes all inbox rules from a specified user mailbox in Exchange Online. This is
+    commonly used during user offboarding to clean up any personal email rules that might interfere
+    with mail forwarding or other administrative processes.
+    The script:
+    - Retrieves the current user information from Entra ID
+    - Removes all inbox rules from the user's mailbox in Exchange Online
+    
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the user whose inbox rules 

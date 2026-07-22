@@ -3,11 +3,14 @@
     Updates on-premises Active Directory group memberships based on Entra ID Access Package assignments.
 
 .DESCRIPTION
-    This script automatically manages on-premises Active Directory group memberships based on 
-    user's current Access Package assignments in Entra ID Governance. The script retrieves
-    Access Package assignments from Entra ID and maps them to corresponding AD groups via
-    a JSON file stored in an Azure DevOps repository, then adds/removes users to/from the appropriate AD groups.
-    Designed for Azure Automation accounts using managed identity for on-premises Active Directory operations.
+    This script automatically manages on-premises Active Directory group memberships based on a
+    user's current Access Package assignments in Entra ID Governance.
+    The script:
+    - Retrieves the current user information and Access Package assignments from Entra ID
+    - Maps Access Packages to AD groups via a JSON file stored in an Azure DevOps repository
+    - Adds/removes the user to/from the appropriate AD groups
+    
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the user.

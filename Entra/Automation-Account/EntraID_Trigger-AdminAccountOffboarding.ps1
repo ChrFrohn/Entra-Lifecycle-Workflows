@@ -3,11 +3,14 @@
     Checks if an offboarding user has admin accounts and triggers the admin account offboarding workflow.
 
 .DESCRIPTION
-    This script checks if the offboarding user has any admin accounts (accounts where the offboarding
-    user is set as manager) by querying directReports. Admin accounts are identified by their EmployeeID
-    starting with "AA" (Admin Account). For each admin account found, the script triggers an on-demand
-    Lifecycle Workflow that will delete the admin account (both cloud and on-prem). Designed for Azure
-    Automation accounts using managed identity authentication.
+    This script checks if an offboarding user has any admin accounts (accounts where the offboarding
+    user is set as manager) and triggers an on-demand Lifecycle Workflow to offboard each of them.
+    The script:
+    - Retrieves the offboarding user's directReports from Entra ID
+    - Identifies admin accounts by their EmployeeID starting with "AA" (Admin Account)
+    - Triggers an on-demand Lifecycle Workflow that deletes each admin account (both cloud and on-prem)
+    
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the offboarding user.

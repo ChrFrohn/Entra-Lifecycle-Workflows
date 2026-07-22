@@ -1,14 +1,16 @@
-<#
+﻿<#
 .SYNOPSIS
     Configures Out of Office automatic reply messages for a specified user mailbox in Exchange Online.
 
 .DESCRIPTION
-    This script configures automatic Out of Office reply messages for a specified user 
-    mailbox that start immediately and remain active until manually disabled. The script 
-    uses a predefined bilingual (Danish/English) message template indicating the user has 
-    left their company and emails will be forwarded to their manager. The company name is 
-    dynamically retrieved from the user's Entra ID profile. Designed for Azure Automation 
-    accounts using managed identity for automated OOF configuration.
+    This script configures automatic Out of Office reply messages for a specified user mailbox that
+    start immediately and remain active until manually disabled.
+    The script:
+    - Retrieves the current user information (including company name) and their manager from Entra ID
+    - Applies a predefined bilingual (Danish/English) message indicating the user has left the company
+      and that emails will be forwarded to their manager
+    
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the user whose mailbox 

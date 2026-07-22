@@ -3,11 +3,13 @@
     Configures email forwarding for a specified user mailbox to their manager in Exchange Online.
 
 .DESCRIPTION
-    This script automatically configures email forwarding for a specified user mailbox to 
-    their direct manager's email address. The script retrieves the user's manager from 
-    Microsoft Graph API and sets up mail forwarding accordingly. Supports both internal and 
-    external manager email addresses. Designed for Azure Automation accounts using managed 
-    identity for automated mail forwarding configuration.
+    This script automatically configures email forwarding for a specified user mailbox to their
+    direct manager's email address.
+    The script:
+    - Retrieves the current user information and their manager from Entra ID
+    - Configures mail forwarding to the manager's email address (internal or external)
+    
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the user whose mailbox 

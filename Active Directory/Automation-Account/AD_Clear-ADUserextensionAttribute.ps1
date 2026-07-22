@@ -3,9 +3,13 @@
     Clears Extension attributes from Active Directory users.
 
 .DESCRIPTION
-    This script clears Extension attributes (extensionAttribute1-15) from a specified user 
-    in Active Directory during off-boarding processes. Designed for Azure Automation accounts 
-    using managed identity for Key Vault access and stored credentials for on-premises AD operations.
+    This script clears Extension attributes (extensionAttribute1-15) from a specified user in
+    on-premises Active Directory during off-boarding processes.
+    The script:
+    - Retrieves the current user information from Entra ID
+    - Clears extensionAttribute1-15 on the AD user object
+    
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the user to clear Extension attributes from.

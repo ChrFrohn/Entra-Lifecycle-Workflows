@@ -1,22 +1,27 @@
 <#
 .SYNOPSIS
-    Sets up Azure Automation Account managed identity with Microsoft Graph API permissions for Entra ID management.
+    Sets up a managed identity with Microsoft Graph API permissions for Entra ID management.
 
 .DESCRIPTION
-    This setup script configures the Microsoft Graph API permissions needed for your Azure Automation Account
-    to work with the Entra ID automation scripts in this repository. It grants User.Read.All (for user lookups),
+    This setup script configures the Microsoft Graph API permissions needed for your managed identity
+    to work with the Entra ID automation scripts in this repository. It works for both an Azure Automation
+    Account and an Azure Function App managed identity. It grants User.Read.All (for user lookups),
     ProfilePhoto.ReadWrite.All (for managing profile photos), EntitlementManagement.Read.All (for access package
     information), and SynchronizationData-User.Upload (for SCIM API operations).
     
     Run this once to set up permissions before using any of the Entra ID automation scripts.
 
 .PARAMETER ManagedIdentityName
-    The name of the Azure Automation Account whose managed identity should be configured.
+    The name of the Azure Automation Account or Function App whose managed identity should be configured.
     Example: "MyAutomationAccount"
 
 .EXAMPLE
-    .\EntraID_Set-ManagedIdentityPermissions.ps1 -ManagedIdentityName "MyAutomationAccount"
-    Sets up the permissions for the specified automation account
+    .\Setup-EntraIDPermissions.ps1 -ManagedIdentityName "MyAutomationAccount"
+    Sets up the permissions for the specified Automation Account
+
+.EXAMPLE
+    .\Setup-EntraIDPermissions.ps1 -ManagedIdentityName "MyFunctionApp"
+    Sets up the permissions for the specified Function App
 
 .NOTES
     Author: Christian Frohn
@@ -26,7 +31,7 @@
     Prerequisites:
     - Global Administrator or Privileged Role Administrator permissions
     - Microsoft Graph PowerShell module installed
-    - Azure Automation Account with System-Assigned Managed Identity enabled
+    - Azure Automation Account or Function App with System-Assigned Managed Identity enabled
     
     Required Microsoft Graph API Permissions (granted by this script):
     - User.Read.All (Application): Read user profile information from Entra ID

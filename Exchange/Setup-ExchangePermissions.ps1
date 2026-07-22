@@ -1,22 +1,27 @@
 <#
 .SYNOPSIS
-    Sets up Azure Automation Account managed identity with API permissions and roles for Exchange Online management.
+    Sets up a managed identity with API permissions and roles for Exchange Online management.
 
 .DESCRIPTION
-    This setup script configures the API permissions and Entra ID role needed for your Azure Automation
-    Account to work with the Exchange Online automation scripts in this repository. It grants Exchange.ManageAsApp
+    This setup script configures the API permissions and Entra ID role needed for your managed identity
+    to work with the Exchange Online automation scripts in this repository. It works for both an Azure
+    Automation Account and an Azure Function App managed identity. It grants Exchange.ManageAsApp
     (for full Exchange management access), User.Read.All (for user lookups), EntitlementManagement.Read.All
     (for access package assignments), and assigns the Exchange Administrator role.
     
     Run this once to set up permissions before using any of the Exchange Online automation scripts.
 
 .PARAMETER ManagedIdentityName
-    The name of the Azure Automation Account whose managed identity should be configured.
+    The name of the Azure Automation Account or Function App whose managed identity should be configured.
     Example: "MyAutomationAccount"
 
 .EXAMPLE
-    .\Setup-ExchangePermissionsForAzureAutomationAccount.ps1 -ManagedIdentityName "MyAutomationAccount"
-    Sets up Exchange Online permissions for the specified automation account
+    .\Setup-ExchangePermissions.ps1 -ManagedIdentityName "MyAutomationAccount"
+    Sets up Exchange Online permissions for the specified Automation Account
+
+.EXAMPLE
+    .\Setup-ExchangePermissions.ps1 -ManagedIdentityName "MyFunctionApp"
+    Sets up Exchange Online permissions for the specified Function App
 
 .NOTES
     Author: Christian Frohn
@@ -26,8 +31,8 @@
     Prerequisites:
     - Global Administrator or Privileged Role Administrator permissions
     - Microsoft Graph PowerShell module installed
-    - Azure Automation Account with System-Assigned Managed Identity enabled
-    - Exchange Online PowerShell module available in automation account
+    - Azure Automation Account or Function App with System-Assigned Managed Identity enabled
+    - Exchange Online PowerShell module available where the scripts run
     
     Required API Permissions (granted by this script):
     - Exchange.ManageAsApp (Application): Full management access to Exchange Online

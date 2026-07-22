@@ -3,13 +3,16 @@
     Configures mailbox settings for a specified user in Exchange Online.
 
 .DESCRIPTION
-    This script configures regional settings, calendar preferences, mailbox size limits, 
-    auditing, litigation hold, retention policies, and client access settings for a 
-    specified user mailbox in Exchange Online. Designed for Azure Automation accounts 
-    using managed identity for standardized mailbox configuration during user onboarding.
+    This script configures regional settings, calendar preferences, mailbox size limits, auditing,
+    litigation hold, retention policies, and client access settings for a specified user mailbox in
+    Exchange Online. Used for standardized mailbox configuration during user onboarding.
+    The script:
+    - Retrieves the current user information from Entra ID
+    - Applies standardized mailbox, regional, calendar, compliance, and client access settings
+    - Uses a check-before-change pattern to avoid unnecessary updates
+    - Includes retry logic for transient Exchange Online connection issues
     
-    The script uses a check-before-change pattern to avoid unnecessary updates and includes
-    retry logic for transient Exchange Online connection issues.
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the user whose mailbox 
@@ -56,7 +59,7 @@ param (
 )
 
 # Configuration - Exchange organization domain
-$Organization = ""  # Your Exchange Online organization domain (e.g., "christianfrohn.dk")
+$ExchangeOrganization = ""  # Your Exchange Online organization domain (e.g., "christianfrohn.dk")
 
 # Configuration - Policy names (customize for your environment)
 $RetentionPolicyName = ""  # Your retention policy name (e.g., "Default MRM Policy")
@@ -140,7 +143,7 @@ do {
         }
 
         # Connect to Exchange Online
-        Connect-ExchangeOnline -ManagedIdentity -Organization $Organization -ShowBanner:$false -ErrorAction Stop
+        Connect-ExchangeOnline -ManagedIdentity -Organization $ExchangeOrganization -ShowBanner:$false -ErrorAction Stop
 
         # Regional and Calendar Settings
         try {

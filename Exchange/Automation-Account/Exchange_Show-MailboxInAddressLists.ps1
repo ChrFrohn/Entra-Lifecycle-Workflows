@@ -3,9 +3,13 @@
     Shows a user mailbox in all address lists in Exchange Online.
 
 .DESCRIPTION
-    This script makes a specified user mailbox visible in all address lists including the 
-    Global Address List (GAL). Designed for Azure Automation 
-    accounts using managed identity.
+    This script makes a specified user mailbox visible in all address lists including the
+    Global Address List (GAL).
+    The script:
+    - Retrieves the current user information from Entra ID
+    - Makes the mailbox visible in all address lists in Exchange Online
+    
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the user whose mailbox 

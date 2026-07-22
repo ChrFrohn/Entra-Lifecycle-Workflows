@@ -3,10 +3,14 @@
     Removes a user from all distribution groups in Exchange Online.
 
 .DESCRIPTION
-    This script removes a specified user from all distribution groups in the Exchange Online.
-    This is commonly used during user offboarding to clean up group memberships 
-    and prevent continued email delivery to distribution lists. Designed for Azure Automation 
-    accounts using managed identity.
+    This script removes a specified user from all distribution groups in Exchange Online. This is
+    commonly used during user offboarding to clean up group memberships and prevent continued email
+    delivery to distribution lists.
+    The script:
+    - Retrieves the current user information from Entra ID
+    - Removes the user from all distribution groups in Exchange Online
+    
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the user who should be removed 

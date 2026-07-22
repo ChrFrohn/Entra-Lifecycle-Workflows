@@ -3,11 +3,14 @@
     Hides a user mailbox from all address lists in Exchange Online.
 
 .DESCRIPTION
-    This script hides a specified user mailbox from all address lists including the 
-    Global Address List (GAL). This prevents the user from appearing in address book 
-    searches while maintaining their ability to receive email. Used during 
-    user offboarding. Designed for Azure Automation accounts 
-    using managed identity.
+    This script hides a specified user mailbox from all address lists including the Global Address
+    List (GAL). This prevents the user from appearing in address book searches while maintaining
+    their ability to receive email. Used during user offboarding.
+    The script:
+    - Retrieves the current user information from Entra ID
+    - Hides the mailbox from all address lists in Exchange Online
+    
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the user whose mailbox 

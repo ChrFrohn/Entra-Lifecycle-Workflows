@@ -7,10 +7,8 @@
     specified organizational unit in on-premises Active Directory. The script:
     - Retrieves the current user information from Entra ID
     - Uses SCIM bulk upload to update the user's OU attribute
-    - Uses managed identity authentication for all operations
     
-    Designed for Azure Automation accounts using managed identity authentication for SCIM API-driven provisioning operations.
-    This is a template script that requires configuration of service principal and synchronization job details.
+    Designed for Azure Automation accounts using managed identity authentication.
 
 .PARAMETER UserPrincipalNameOrObjectId
     The User Principal Name (UPN) or Entra ID Object ID of the user to move to the target OU.

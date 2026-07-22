@@ -1,0 +1,25 @@
+{
+  "AccessPackages": [
+    {
+      "AccessPackageID": "00000000-0000-0000-0000-000000000001",
+      "DistributionLists": [
+        "Department-Legal@christianfrohn.dk",
+        "All-Employees@christianfrohn.dk"
+      ]
+    },
+    {
+      "AccessPackageID": "00000000-0000-0000-0000-000000000002",
+      "DistributionLists": [
+        "Department-Finance@christianfrohn.dk",
+        "All-Managers@christianfrohn.dk"
+      ]
+    },
+    {
+      "AccessPackageID": "00000000-0000-0000-0000-000000000003",
+      "DistributionLists": [
+        "Department-IT@christianfrohn.dk",
+        "All-TechnicalStaff@christianfrohn.dk"
+      ]
+    }
+  ]
+}
