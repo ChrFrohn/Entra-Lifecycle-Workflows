@@ -16,7 +16,7 @@ PowerShell scripts for automating on-premises Active Directory tasks in Entra ID
 
 ## 🚀 Setup
 
-Run `Setup-ActiveDirectoryPermissions.ps1` to configure your managed identity with required permissions.
+Run `Setup-ActiveDirectoryPermissionsForAzureAutomationAccount.ps1` to configure your managed identity with required permissions.
 
 ## 📜 Scripts
 

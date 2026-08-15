@@ -14,7 +14,7 @@ PowerShell scripts for automating Exchange Online tasks in Entra ID Governance l
 
 ## 🚀 Setup
 
-Run `Setup-ExchangePermissions.ps1` to configure your managed identity with required permissions.
+Run `Setup-ExchangePermissionsForAzureAutomationAccount.ps1` to configure your managed identity with required permissions.
 
 ## 📜 Scripts
 

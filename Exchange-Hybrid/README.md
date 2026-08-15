@@ -11,7 +11,7 @@ PowerShell scripts for automating Exchange Hybrid tasks in Entra ID Governance l
   - User.Read.All (Application)
 
 ## 🚀 Setup
-Exchange Hybrid scripts use the same permissions as Active Directory scripts. Run `Active Directory/Setup-ActiveDirectoryPermissions.ps1` to configure your Azure Automation managed identity with required permissions.
+Exchange Hybrid scripts use the same permissions as Active Directory scripts. Run `Active Directory/Setup-ActiveDirectoryPermissionsForAzureAutomationAccount.ps1` to configure your Azure Automation managed identity with required permissions.
 
 ## 📜 Scripts
 

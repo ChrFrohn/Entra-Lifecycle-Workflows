@@ -14,7 +14,7 @@ PowerShell scripts for automating Microsoft Teams tasks in Entra ID Governance l
 
 ## 🚀 Setup
 
-Run `Setup-TeamsPermissions.ps1` to configure your managed identity with required permissions.
+Run `Setup-TeamsPermissionsForAzureAutomationAccount.ps1` to configure your managed identity with required permissions.
 
 ## 📜 Scripts
 

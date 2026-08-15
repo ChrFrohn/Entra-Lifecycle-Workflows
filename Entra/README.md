@@ -13,7 +13,7 @@ PowerShell scripts for automating Entra ID tasks in Entra ID Governance lifecycl
 
 ## 🚀 Setup
 
-Run `Setup-EntraIDPermissions.ps1` to configure your managed identity with required permissions.
+Run `Setup-EntraIDPermissionsForAzureAutomationAccount.ps1` to configure your managed identity with required permissions.
 
 ## 📜 Scripts
 
