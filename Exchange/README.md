@@ -9,6 +9,7 @@ PowerShell scripts for automating Exchange Online tasks in Entra ID Governance l
   - Exchange Administrator role
 - Microsoft Graph API permissions:
   - User.Read.All (Application)
+  - Calendars.Read (Application, only for Set-MeetingOrganizerToManager)
   - EntitlementManagement.Read.All (Application, only for Manage Distribution/Shared Mailbox scripts)
 - Azure DevOps repository read access (only for Manage Distribution/Shared Mailbox scripts)
 
@@ -31,6 +32,7 @@ Run `Setup-ExchangePermissionsForAzureAutomationAccount.ps1` to configure your m
 - **Hide-MailboxFromAddressLists** - Hide mailbox from GAL
 - **Set-OutOfOffice** - Set bilingual Out of Office reply with manager info
 - **Set-MailForwarding** - Forward mail to user's manager
+- **Set-MeetingOrganizerToManager** - Transfer future meetings organized by the user to their manager
 - **Remove-InboxRules** - Clean up personal inbox rules
 - **Remove-UserFromDistributionGroups** - Remove from all distribution groups
 - **Remove-UserFromSharedMailboxes** - Remove shared mailbox permissions
