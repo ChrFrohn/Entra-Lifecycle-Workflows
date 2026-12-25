@@ -70,6 +70,7 @@ Please run the setup scripts in each folder as needed to assign the necessary pe
 
 ### 👥 Teams
 - [Teams Compliance Check](https://github.com/ChrFrohn/Entra-Lifecycle-Workflows/blob/main/Teams/Teams_ComplianceCheck.ps1) - Checks a specified Teams user for phone number compliance and synchronizes phone numbers between Teams, Microsoft Graph, and Active Directory via SCIM API
+- [Set Team Owner to Manager](https://github.com/ChrFrohn/Entra-Lifecycle-Workflows/blob/main/Teams/Teams_Set-TeamOwnerToManager.ps1) - Transfers ownership of teams where a specified user is the last owner to their manager, then removes the user from those teams
 
 ---
 

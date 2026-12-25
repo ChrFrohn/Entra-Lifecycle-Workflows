@@ -6,8 +6,8 @@
     This setup script configures the Microsoft Graph API permissions and Entra ID role needed for your
     managed identity to work with the Teams automation scripts in this repository. It works for both an
     Azure Automation Account and an Azure Function App managed identity. It grants User.Read.All
-    (for user lookups), SynchronizationData-User.Upload (for SCIM API operations), and assigns the Teams
-    Administrator role.
+    (for user lookups), SynchronizationData-User.Upload (for SCIM API operations), Team.ReadBasic.All and
+    TeamMember.ReadWrite.All (for team ownership transfer), and assigns the Teams Administrator role.
     
     Run this once to set up permissions before using any of the Teams automation scripts.
 
@@ -37,6 +37,8 @@
     Required Microsoft Graph API Permissions (granted by this script):
     - User.Read.All (Application): Read user profile information from Entra ID
     - SynchronizationData-User.Upload (Application): Upload user data via SCIM API (API-Driven provisioning)
+    - Team.ReadBasic.All (Application): List the teams a user is a member of
+    - TeamMember.ReadWrite.All (Application): Read, add, promote and remove team members and owners
     
     Required Entra ID Roles (assigned by this script):
     - Teams Administrator: Administrative access to Microsoft Teams management features
@@ -95,6 +97,38 @@ try {
     catch {
         if ($_.Exception.Message -like "*already exists*") {
             Write-Output "SynchronizationData-User.Upload permission already exists"
+        } else {
+            throw $_
+        }
+    }
+
+    # Grant Team.ReadBasic.All API permission
+    Write-Output "Granting Team.ReadBasic.All API permission..."
+    $TeamAppRoleID = "2280dda6-0bfd-44ee-a2f4-cb867cfc4c1e"  # Team.ReadBasic.All
+    
+    try {
+        New-MgServicePrincipalAppRoleAssignment -ServicePrincipalId $ManagedIdentityId -PrincipalId $ManagedIdentityId -AppRoleId $TeamAppRoleID -ResourceId $GraphResourceID -ErrorAction Stop
+        Write-Output "SUCCESS: Team.ReadBasic.All permission granted"
+    }
+    catch {
+        if ($_.Exception.Message -like "*already exists*") {
+            Write-Output "Team.ReadBasic.All permission already exists"
+        } else {
+            throw $_
+        }
+    }
+
+    # Grant TeamMember.ReadWrite.All API permission
+    Write-Output "Granting TeamMember.ReadWrite.All API permission..."
+    $TeamMemberAppRoleID = "0121dc95-1b9f-4aed-8bac-58c5ac466691"  # TeamMember.ReadWrite.All
+    
+    try {
+        New-MgServicePrincipalAppRoleAssignment -ServicePrincipalId $ManagedIdentityId -PrincipalId $ManagedIdentityId -AppRoleId $TeamMemberAppRoleID -ResourceId $GraphResourceID -ErrorAction Stop
+        Write-Output "SUCCESS: TeamMember.ReadWrite.All permission granted"
+    }
+    catch {
+        if ($_.Exception.Message -like "*already exists*") {
+            Write-Output "TeamMember.ReadWrite.All permission already exists"
         } else {
             throw $_
         }
