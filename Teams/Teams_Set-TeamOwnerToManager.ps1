@@ -221,7 +221,28 @@ foreach ($Team in $TeamsToTransfer) {
         
         Write-Output "SUCCESS: $ManagerUserPrincipalName is now owner of team '$($Team.DisplayName)'"
         
-        Invoke-RestMethod -Uri "$TeamMembersApiUrl/$($Team.UserMembershipId)" -Headers $GraphApiHeaders -Method Delete -ErrorAction Stop | Out-Null
+        # Teams can reject or only partly complete the removal shortly after an ownership change
+        $UserRemoved = $false
+        $MaxRetries = 4
+        $RetryCount = 0
+        
+        do {
+            try {
+                $RetryCount++
+                Invoke-RestMethod -Uri "$TeamMembersApiUrl/$($Team.UserMembershipId)" -Headers $GraphApiHeaders -Method Delete -ErrorAction Stop | Out-Null
+                $UserRemoved = $true
+            }
+            catch {
+                if ($RetryCount -gt 1 -and [int]$_.Exception.Response.StatusCode -eq 404) {
+                    $UserRemoved = $true
+                } elseif ($RetryCount -ge $MaxRetries) {
+                    throw
+                } else {
+                    Write-Output "WARNING: Attempt $RetryCount to remove $UserPrincipalName from team '$($Team.DisplayName)' failed. Retrying in 20 seconds: $($_.Exception.Message)"
+                    Start-Sleep -Seconds 20
+                }
+            }
+        } while (-not $UserRemoved)
         
         $TransferredCount++
         Write-Output "SUCCESS: Removed $UserPrincipalName from team '$($Team.DisplayName)'"
